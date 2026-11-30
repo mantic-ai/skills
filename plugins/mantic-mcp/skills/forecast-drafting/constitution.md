@@ -53,10 +53,10 @@ Each term has one meaning throughout.
   correct on the point. A claim whose correctness is in significant dispute is not one,
   and nor is an unsourced claim on a blog, social media or a personal site.
 - **Forecast**: a probability distribution over the outcome, made at a current time.
-- **Generated question**: one written by Mantic's own pipelines or agents, including an
-  agent drafting in the app. An **app question** is written by a user. An **external
-  question** comes from a competition, market or other source Mantic does not control. A
-  rule marked [generated] binds generated questions only.
+- **Generated question**: one Mantic owns, whether its pipelines, agents or staff wrote it. An
+  **app question** is one a user owns, whether they wrote it or an agent drafted it for
+  them. An **external question** comes from a competition, market or other source Mantic
+  does not control.
 
 ## Rules
 
@@ -225,7 +225,7 @@ How to write a question. Rules numbered Q are in Questions and T in Output types
 - **Generated**: every rule applies in full. A breach blocks the question.
 - **App**: the user chooses the output type and the wording. A better form is offered,
   never imposed. Every other rule applies, and a breach is reported to the user. No rule
-  here blocks a question a user wrote; the core models' own validation still applies.
+  here blocks an app question; the core models' own validation still applies.
 - **External**: the question is never rejected or rewritten for its form (Q4). The rules
   are used to interpret it. Converting it follows W27 to W29.
 
@@ -245,7 +245,7 @@ How to write a question. Rules numbered Q are in Questions and T in Output types
 - **W5. Not about evidence.** Do not ask what public evidence will establish about a past incident. A future court
   ruling or official finding is askable when its possible results and the deciding record
   are defined.
-- **W7. A named period. [generated]** For a figure published on a schedule, ask for the figure for a named period, not the
+- **W7. A named period.** For a figure published on a schedule, ask for the figure for a named period, not the
   latest reading by a date. The latest reading by a date is for figures with no fixed
   schedule.
 
@@ -256,7 +256,7 @@ How to write a question. Rules numbered Q are in Questions and T in Output types
   numerical value. One asking whether an event will occur by a date asks for the date it
   occurs. One asking whether one of several things will occur asks which of them occurs. A
   distribution over the underlying value gives the probability of every threshold at once.
-- **W30. [generated]** A binary question is written only where no date, numerical or categorical question carries
+- **W30.** A binary question is written only where no date, numerical or categorical question carries
   the same information (T5).
 
 ## Title
