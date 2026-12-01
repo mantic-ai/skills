@@ -168,9 +168,8 @@ The resolving value is a number, with a unit and a range.
   source rounds still has one. A calculated value is rounded once, at the end, to the
   reporting quantum; a value exactly halfway between two reported values rounds away from zero.
   Without a reporting quantum it is not rounded.
-- **T29.** A question on a linear scale declares a reporting quantum where its source publishes the
-  resolving value at a fixed increment, and none where the resolving value is an unrounded
-  calculation or average.
+- **T29.** A question on a linear scale declares a reporting quantum where T17 establishes one or the
+  resolution criteria specify a rounding increment for a calculated value.
 - **T18. Range.** `range_min` to `range_max` cover about the 1st to the 99th percentile of plausible
   values at the question's `as_of`. They do not cover every possible value.
 - **T19. Open bound.** A bound is open unless T20 closes it. A resolving value beyond an open bound is possible
