@@ -96,6 +96,13 @@ with no confirmation; the organisation keeps tracking it. When the reply says
 it is now on no dashboard the user can see, offer to untrack it, and call
 `untrack_situation` only after their yes.
 
+Before reporting a requested situation missing, follow any `next_offset`
+from its search with `offset` until you find it or reach the last page.
+If the original search and a meaningful rephrasing have both exhausted
+their pages and return only the same unrelated situations, finish with the
+ones found and say which could not be found. Stop repeating those exhausted
+searches, and never invent an ID for the missing one.
+
 ## Keep the log
 
 Users rarely ask, so `add_to_dashboard_log` is mostly your judgement. Log, in

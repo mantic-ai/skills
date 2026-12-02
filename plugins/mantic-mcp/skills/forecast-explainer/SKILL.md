@@ -25,6 +25,9 @@ question and its `clarifications` (the resolution criteria), including any
 threshold or deadline they state. The rest of the explanation depends on
 exactly what is being forecast.
 
+Record whether this read has a `scenarios` note. Without one, skip both
+`get_forecast_scenarios` and `view_scenarios` throughout this explanation.
+
 Only treat a date as the question's deadline when the title or
 `clarifications` state it. Ignore any deadline field in the chart data that
 the question's text doesn't mention.
@@ -96,6 +99,14 @@ where Mantic has split the history into regimes, the spells in which the
 forecast held at one level. Call them regimes, never phases or periods.
 
 If there is only one forecast, say it is Mantic's first and move on.
+
+Before writing the explanation, build the latest/previous/change table in
+step 7. Use the history's comparable figures when present. For numerical
+forecasts, compare the median and 25th–75th percentiles; if the previous
+run lacks them, ask `inspect_forecast` for 25, 50 and 75 together with that
+run's ID. Include the table in the answer even when the median is unchanged:
+the range may have moved. Fetching the figures is not a substitute for
+showing the comparison.
 
 When there are more, say which way it is trending: where it started, where it
 is now, and any sharp change, with dates. Use each forecast's figure as the
@@ -221,8 +232,8 @@ Keep it short enough to read in a minute:
      Mantic's first, skip the table and say so in one line.
    - For a numerical forecast, both rows give the median and the 25th–75th
      percentile: the latest's from `view_question`'s `percentiles`, the
-     previous one's from one `inspect_forecast` call asking for the 25th,
-     50th and 75th percentiles together. Use these even when the history
+     previous one's from the history's percentiles or one `inspect_forecast`
+     call asking for the 25th, 50th and 75th percentiles together. Use these even when the history
      quotes the most likely value and 80% range, and don't give another
      range as the 25th–75th percentile anywhere in the answer.
    - For a missing percentile on a date question, write "after" plus the
@@ -254,7 +265,8 @@ Keep it short enough to read in a minute:
    each forecast the way the `using-mantic` table does, including its rules
    for missing date percentiles and retrieving the actual horizon. These are
    Mantic's data, so don't put them under your view.
-7. **Your view, if any.** In italics, starting "*My view, not Mantic's:*",
+7. **Your view, if any.** Italicise the whole paragraph, starting "My view,
+   not Mantic's:",
    for something from outside Mantic that the forecast doesn't reflect, such
    as news after its date, and for any criticism of Mantic's output or
    inconsistency in it, following the `using-mantic` rules for stating it.

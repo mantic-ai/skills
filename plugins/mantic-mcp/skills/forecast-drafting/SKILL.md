@@ -42,6 +42,10 @@ user would be forecasting.
 Call `search` with the outcome in the user's own words, and read the
 `clarifications` of the closest matches.
 
+Use `view_question` for a current forecast's details: it already includes
+the forecast and clarifications, so do not also call `get_forecast` for the
+same current read. Once an exact match is confirmed, move on to the next ask.
+
 - **One already answers it:** show it, following `using-mantic`, and offer to
   add it to a dashboard with `add_to_dashboard`. Draft a new one only
   if the user still wants their own version. A numerical or date forecast of
@@ -53,6 +57,13 @@ Call `search` with the outcome in the user's own words, and read the
   These include forecasts that can't answer the request, such as a yes or no
   forecast on another threshold, or one for another period or date.
 - **Nothing relevant:** say so and draft.
+
+Apply this check to each ask separately. Leave exact matches out of
+`draft_questions` and `create_question_draft`, including when other asks in
+the same request need new forecasts, unless the user explicitly still wants
+their own version. Offer the existing matches and continue
+with the remaining asks; their creation does not wait for the user to decide
+whether they want duplicates of the existing ones.
 
 ## 3. Choose the forecast type
 
@@ -128,23 +139,27 @@ private person's personal life or anyone's death, and sexual content.
 
 ## 6. Create the forecast the user asked for
 
-Drafts, or a replacement, are created with `create_question_from_draft`,
-several in one call with no `prepare_actions` review; if its reply says their
-cost needs approval, show that cost once for the whole set. Drafts with a
-dashboard or scenarios go in one `prepare_actions` review: ask once, then make
-it with one `execute_actions` call, passing the review's confirmation code if
-it gives one. Where those tools aren't available, create all the drafts in one
-`create_question_from_draft` call after the same single yes. Never ask again
-for each draft or dashboard addition.
-
-Save it with `create_question_draft`, then call `create_question_from_draft`
-with the draft's ID in `question_draft_ids`.
-
 A forecast the user asked for: create it without asking. Ask first only if
 the request could mean materially different forecasts, the user wants to
 review the draft, or they are only exploring or don't want to spend credits.
 After creating it, state any assumption you made in one line. Several in one
 request need at most one approval for the whole set, never one per forecast.
+
+For a creation request, finish the new forecasts from step 2 in the same
+turn. `draft_questions` has already saved each draft: use the IDs it returns.
+Save a draft you write yourself with `create_question_draft`, or revise one
+with `replace_question_draft`, then continue with its saved ID. Call
+`create_question_from_draft` once with the new drafts' IDs in
+`question_draft_ids`. Saving or revising a draft does not complete a creation
+request or require a new approval by itself.
+
+Use a `prepare_actions` review only when dashboard or scenario changes go
+with the drafts. Show those combined changes for one approval, then make
+them with one `execute_actions` call, passing the review's confirmation code
+if it gives one. Where those review tools aren't available, get the same
+single approval for the combined changes, then create all the drafts in one
+`create_question_from_draft` call. New forecasts alone go directly to
+`create_question_from_draft`.
 
 When you do ask, show the draft in plain form: title, type, the answer options
 or range, supplementary information and clarifications. If the reply says
@@ -169,8 +184,10 @@ After creating it, tell the user:
   with `view_question`
 - that it's in their own forecasts list, and offer to add it to a dashboard
 
-Show the returned progress widget, which follows the new forecasts
-automatically. In a text-only client use `wait_for_forecasts` with the new
+Use the successful creation reply's titles and links to report what was
+created. Show the returned progress widget, which follows the new forecasts
+automatically; do not re-read each new forecast just to confirm creation.
+In a text-only client use `wait_for_forecasts` with the new
 `question_ids`, then read the exact completed `run_ids` and show the results
 together. Do not ask whether to keep polling. The widget's launch button offers
 Undo for five seconds before submission; launched runs cannot be stopped through MCP.
@@ -179,7 +196,10 @@ Undo for five seconds before submission; launched runs cannot be stopped through
 
 For several related forecasts, search for each first (step 2) and offer any
 forecast Mantic already has, show any close but different ones as in step 2,
-then confirm with the user which still need drafting.
+then draft only the asks that remain. The user's request to create or set up
+the set already authorises creating those new forecasts. Ask which to draft
+only when they are choosing what they might want rather than requesting
+creation, or a material ambiguity remains.
 `draft_questions` drafts several at once from the user's words, in Mantic's
 own style, up to the limit its description gives; check each against
 `checklist.md` and fix it with `replace_question_draft`, or write each
