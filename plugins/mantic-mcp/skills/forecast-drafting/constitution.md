@@ -150,7 +150,7 @@ The resolving value is one of several mutually exclusive named options.
 The resolving value is a number, with a unit and a range.
 
 - `unit`: Unit of the resolving value, or 'dimensionless' when none applies.
-- `reporting_quantum`: Smallest interval between consecutive values the source can report.
+- `reporting_quantum`: Smallest interval between consecutive possible resolving values.
 - `kind`: Whether the underlying quantity is continuous or intrinsically discrete. `continuous`:
   The underlying quantity is continuous, even when reported rounded. `discrete`:
   The underlying quantity lies on an intrinsic lattice, such as a count.
@@ -163,11 +163,11 @@ The resolving value is a number, with a unit and a range.
   statistic over many observations is one number when it is named exactly.
 - **T16. Unit.** The multiplier and the rate period are part of the unit: "thousands of people", "% year
   on year".
-- **T17. Reporting quantum.** It is the increment the source states, or where the source states none, the increment
-  inferred from the series history. It is never guessed. A continuous quantity that its
-  source rounds still has one. A calculated value is rounded once, at the end, to the
-  reporting quantum; a value exactly halfway between two reported values rounds away from zero.
-  Without a reporting quantum it is not rounded.
+- **T17. Reporting quantum.** For a published value it is the increment the source states, or where the source states
+  none, the increment inferred from the series history. It is never guessed. A continuous
+  quantity that its source rounds still has one. A calculated value is rounded once, at the
+  end, to the reporting quantum. A value exactly halfway between two reported values rounds
+  away from zero. Without a reporting quantum it is not rounded.
 - **T29.** A question on a linear scale declares a reporting quantum where T17 establishes one or the
   resolution criteria specify a rounding increment for a calculated value.
 - **T18. Range.** `range_min` to `range_max` cover about the 1st to the 99th percentile of plausible

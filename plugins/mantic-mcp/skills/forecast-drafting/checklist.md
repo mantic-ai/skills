@@ -129,11 +129,7 @@ say nothing more than what resolves it (W25).
 - `unit`: always set it, such as "%", "USD bn", "people" (T16).
 - `kind`: `discrete` for counts and administered steps (seats, a policy rate set in
   0.25 points); `continuous` for measurements, even if published rounded.
-- `reporting_quantum`: set it to the step the source publishes in (T17), for
-  example 1 for a count, 0.25 for a policy rate, 0.1 for a CPI rate published to
-  one decimal place. Watch unit multipliers: a count reported in thousands to one
-  decimal place has a step of 0.1. Leave it out only for a figure you'd compute
-  yourself, such as an average of several releases.
+- `reporting_quantum`: follow T17 and T29 in the stated unit (T16).
 - `discrete` always needs a `reporting_quantum`, or creation fails.
 - `range_min` and `range_max` cover about the 1st to 99th percentile of plausible
   values (T18). Use natural round numbers and natural limits such as 0 for a count.
