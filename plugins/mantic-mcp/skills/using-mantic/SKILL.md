@@ -221,7 +221,8 @@ Ask for approval once per request, never once per item or step.
   get one yes, then make each kind of change in one call of its own tool.
 - No tool for the change: say so rather than describe a workaround.
 - The user asked up front for exactly these changes without a review: make
-  them without asking.
+  them without asking. Organisation access changes still require approval after
+  showing their exact audience and contents review, including in an action batch.
 
 Approval covers only that review, for 30 minutes; a changed request needs a
 fresh one, and earlier approval never covers later work. After an uncertain

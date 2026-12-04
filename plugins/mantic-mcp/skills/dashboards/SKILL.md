@@ -82,6 +82,27 @@ with a confirmation code. Show it, and repeat the call with that code only
 after the user's yes. Propose only what they asked for, with a
 reason for each forecast added or removed, and relay any refusal as given.
 
+## Review and change access
+
+`review_dashboard_access` reads who can open the dashboard, the target organisation and
+the caller's authority. It changes nothing. For an explicit sharing request go directly
+to `set_dashboard_organisation_access` with `organisation_access: view` or `none`, or use
+the `organisation_access` dashboard action in a batch. Show the exact current and proposed
+audience, whole dashboard contents and remaining grants; confirm once after approval.
+An earlier request to share, including a request to skip review, is not approval of that
+audience and contents preview. Wait for the user's reply or card approval after showing it.
+An owner or admin may share; an editor alone may not. Personal dashboards cannot be shared,
+and organisation-owned dashboards retain every owning member's edit rights.
+
+This changes access to the whole live dashboard. A selected readout is a separate ordinary
+dashboard containing only the selected forecasts. Forecast values remain live. MCP creation
+defaults to no organisation access; the webapp form defaults to organisation viewing. A
+private dashboard's forecasts can already be visible to the creator's organisation. Neither
+default supplies consent to share. Do not offer unsolicited sharing suggestions. Removing
+organisation access preserves other grants and public visibility: report what still permits
+access. Access review and changes start no forecasts, spending, subscriptions or notifications.
+After a successful change, include the signed-in dashboard link from the result.
+
 ## Situations on a dashboard
 
 To "add the X situation to my Y dashboard", find X with `search_situations`
