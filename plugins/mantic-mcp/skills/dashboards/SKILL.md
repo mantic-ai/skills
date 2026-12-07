@@ -40,6 +40,27 @@ Write a `constitution` only from their own words about what to track;
 otherwise leave it out. Keep it to one topic and under about 50 forecasts,
 and suggest splitting a topic that sprawls.
 
+## Prepare selected forecasts for colleagues
+
+When the user asks to share selected forecasts from a dashboard, call
+`prepare_dashboard_readout` with the readable `source_dashboard_id`, every selected
+`question_ids` entry in the user's intended order, and their new `title`. Ask for
+missing selection or title; never silently choose a partial selection. Show the returned
+source, new title, every forecast in order and the named organisation's view-only access.
+After the user's yes, repeat the same call with its confirmation code once.
+
+The readout is a separate dashboard the user owns. Its selected results remain live,
+but membership does not follow source changes. It carries no source brief, context,
+groups, notes, log, settings or situations; automatic suggestions and grouping start off.
+The source stays unchanged. Share the returned sign-in link, not an anonymous export.
+If a selection is unavailable or the review changes, relay the refusal or fresh preview
+and get approval for that reviewed state. Never fall back to general creation.
+
+An explicit sharing request goes directly to review, without asking whether to share
+again. Sharing the original is a different request: do not substitute this readout.
+MCP creation stays private by default; forecasts can already be visible within the
+organisation even when the dashboard's curation is private.
+
 ## Catch up before reporting
 
 - `view_dashboard` reads it whole: constitution, situations, forecasts with
