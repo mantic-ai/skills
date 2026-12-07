@@ -110,6 +110,10 @@ the caller's authority. It changes nothing. For an explicit sharing request go d
 to `set_dashboard_organisation_access` with `organisation_access: view` or `none`, or use
 the `organisation_access` dashboard action in a batch. Show the exact current and proposed
 audience, whole dashboard contents and remaining grants; confirm once after approval.
+Pass the reviewed code as `confirmation`, with the same dashboard and access level.
+If that exact review, approval and code are already in the conversation, confirm it now;
+do not request another preview or approval.
+Report the successful audience and access level with the signed-in dashboard link from the reply.
 An earlier request to share, including a request to skip review, is not approval of that
 audience and contents preview. Wait for the user's reply or card approval after showing it.
 An owner or admin may share; an editor alone may not. Personal dashboards cannot be shared,

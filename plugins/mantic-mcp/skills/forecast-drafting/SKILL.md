@@ -152,6 +152,9 @@ with `replace_question_draft`, then continue with its saved ID. Call
 `create_question_from_draft` once with the new drafts' IDs in
 `question_draft_ids`. Saving or revising a draft does not complete a creation
 request or require a new approval by itself.
+Wait for the save response before creating from that draft; do not send save
+and create in parallel. A successful empty revision response means it saved,
+so no read-back is needed just to confirm it.
 
 Use a `prepare_actions` review only when dashboard or scenario changes go
 with the drafts. Show those combined changes for one approval, then make
@@ -208,8 +211,8 @@ consistent, and vary only what should vary, such as the date or threshold.
 Show them together in a short table of titles and types, and create them all
 in one `create_question_from_draft` call, or one `prepare_actions` review when
 a dashboard or scenarios go with them. A call takes a limited number of new
-forecasts, given in its description: for a larger set, offer to create that
-many now and the rest in a second call. If a call is refused, nothing was
+forecasts, given in its description: for a larger set, create that
+many now and the rest in subsequent calls. If a call is refused, nothing was
 created, so fix what it names or leave those drafts out, and try again. Once their first forecasts are ready, show the set
 with one `view_questions` call on their IDs rather than `view_question` for
 each.

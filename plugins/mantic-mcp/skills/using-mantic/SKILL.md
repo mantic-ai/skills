@@ -217,7 +217,7 @@ Ask for approval once per request, never once per item or step.
   all or names rows, with the card's Approve button or a reply, and one
   `execute_actions` call makes them, with the review's confirmation code if it
   gives one.
-- Without `prepare_actions` and `execute_actions`: show every change together,
+- Without `prepare_actions` and `execute_actions`, for those other changes: show them together,
   get one yes, then make each kind of change in one call of its own tool.
 - No tool for the change: say so rather than describe a workaround.
 - The user asked up front for exactly these changes without a review: make
@@ -378,7 +378,7 @@ question as if it were theirs.
 | How a forecast has moved over time | `get_forecast_history`, or `get_question_forecasts` to page through every forecast |
 | Which of several forecasts moved, and how, since a date | `compare_forecast_changes` |
 | What would change the forecast | `get_forecast_scenarios` for each side's figures and Mantic's account, and `view_scenarios` for the chart, only when `view_question` has a `scenarios` note saying the question has scenarios |
-| The probability above or below a threshold, or by a date | `inspect_forecast`; on each side of a scenario, `get_scenario_cdfs` with `ticks` |
+| The probability above or below a threshold, or by a date | `inspect_forecast`; for a scenario on a numerical base forecast, `get_scenario_cdfs` with numerical `ticks`. Conditional by-date probabilities are unavailable through these tools; do not try that endpoint for a date forecast or substitute an ordinary date CDF. |
 | What is on one of their dashboards | `list_dashboards` or `search` with `entity` "dashboards", then `search` with its `dashboard_id`, or `search_dashboard_questions` to page through all of it |
 | Add, remove or rename on a dashboard | `add_to_dashboard`, `remove_from_dashboard`, `rename_dashboard`, after the user's yes |
 | Put a situation on a dashboard, or take one off | `add_situation_to_dashboard` or `remove_situation_from_dashboard` (the `dashboards` skill), not `track_situation` |
