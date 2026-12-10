@@ -321,13 +321,19 @@ Only describe forecasts you retrieved in this conversation. If you searched
 broadly but opened only a few questions, say which ones you opened. Don't
 write as though you reviewed all of Mantic's coverage.
 
-When a search returns nothing relevant, or only loosely related questions,
+When a search returns nothing relevant, or only loosely related forecasts,
 describe what you found: "I didn't find an exact forecast for ...". A search
 does not establish that no forecast exists anywhere. When meaningful
-rephrasings keep returning the same coverage, finish with the related results
-and the gap. Do not stretch a question about a different event, date, or threshold
-to fit. Offer to set up a new forecast instead, following the
-`forecast-drafting` skill, if the user wants Mantic to forecast it.
+rephrasings keep returning the same coverage, give the related results and
+explain the gap. Do not stretch a forecast about a different event, date or
+threshold to fit.
+
+When a lookup request has no exact match, end with a short, explicit offer to
+draft a new forecast for the exact event the user asked about, even when you
+have related forecasts to show. For example: "I can draft a forecast for whether
+the port reopens by 30 June if you'd like." Wait for agreement before drafting, then
+follow `forecast-drafting`. If the user already asked you to make a new forecast,
+follow that skill to fulfil the request.
 
 For each related forecast you list, say every way it differs from what the
 user asked, such as a different threshold, outcome, period or deadline;
