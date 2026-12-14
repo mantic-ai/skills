@@ -39,6 +39,14 @@ you state from those figures. For a date or value they don't list, call
 between values, or percentiles), asking for every figure of that kind. Never
 estimate a probability from the chart or state one no tool returned.
 
+For a numerical forecast, `range_50` and `range_80` are highest-density ranges,
+or central percentile ranges when no highest-density range is available; they
+can differ from the 25th–75th and 10th–90th percentiles. Use the 25th and 75th
+percentiles for the headline range and both comparison rows. Keep those
+figures consistent in prose. If another range matters to the explanation, call
+it the 50% or 80% range, not a percentile range. A difference between these
+range definitions is not an inconsistency in the forecast.
+
 A date forecast's CDF stops at its horizon, the last date it lists. The
 probability there is the chance by that date, not the chance it ever happens.
 Say "by" and the horizon date, not "eventually".
@@ -240,7 +248,8 @@ Keep it short enough to read in a minute:
      forecast's horizon, the last date in its CDF, as in the example above.
      If the CDF is unavailable, follow `using-mantic` to fetch it or report
      the missing percentile as "unavailable".
-     Don't add a mean: Mantic's forecasts don't include one.
+     Keep the headline focused on the median and percentile range rather than
+     adding a mean.
 
    After the block, you may add one line of supporting figures, such as
    year-end probabilities or the chance by the horizon. Add nothing else,

@@ -385,7 +385,7 @@ question as if it were theirs.
 | Which of several forecasts moved, and how, since a date | `compare_forecast_changes` |
 | What would change the forecast | `get_forecast_scenarios` for each side's figures and Mantic's account, and `view_scenarios` for the chart, only when `view_question` has a `scenarios` note saying the question has scenarios |
 | The probability above or below a threshold, or by a date | `inspect_forecast`; for a scenario on a numerical base forecast, `get_scenario_cdfs` with numerical `ticks`. Conditional by-date probabilities are unavailable through these tools; do not try that endpoint for a date forecast or substitute an ordinary date CDF. |
-| What is on one of their dashboards | `list_dashboards` or `search` with `entity` "dashboards", then `search` with its `dashboard_id`, or `search_dashboard_questions` to page through all of it |
+| What is on one of their dashboards | `list_dashboards` or `search` with `entity` "dashboards", then `view_dashboard`, which costs no credits; `search_dashboard_questions` with `show_forecasts: true` only when the user asks for fuller figures |
 | Add, remove or rename on a dashboard | `add_to_dashboard`, `remove_from_dashboard`, `rename_dashboard`, after the user's yes |
 | Put a situation on a dashboard, or take one off | `add_situation_to_dashboard` or `remove_situation_from_dashboard` (the `dashboards` skill), not `track_situation` |
 | Several new forecasts in one request | one `create_question_from_draft` call |

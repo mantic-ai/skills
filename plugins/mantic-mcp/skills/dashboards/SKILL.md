@@ -63,8 +63,9 @@ organisation even when the dashboard's curation is private.
 
 ## Catch up before reporting
 
-- `view_dashboard` reads it whole: constitution, situations, forecasts with
-  their reasons, and the recent log, but no values.
+- `view_dashboard` reads it whole, at no credit cost: constitution,
+  situations, forecasts with their reasons, each forecast's figure as the
+  dashboard shows it, and the recent log.
 - Before telling the user what has changed, call `read_dashboard_changes`
   (since your last read, or `since` a given day), then the
   `compare_forecast_changes` call it names, with `show_forecasts: true`. Lead
