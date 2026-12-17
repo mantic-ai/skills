@@ -33,10 +33,9 @@ Each term has one meaning throughout.
   to whoever makes it. They treat it as the present. It can be later than the question's
   `as_of`.
 - **Qualifying window**: the span of time in which an event must occur to count. It
-  opens at the time the resolution criteria state. Where they state none, it opens at
-  the question's `as_of`. An event before it opens does not count. A **qualifying
-  event** is one that meets the criteria inside the window. The expected resolution time
-  and a market's listing times do not set the window.
+  opens at the time the resolution criteria state. An event before it opens does not
+  count. A **qualifying event** is one that meets the criteria inside the window. The
+  expected resolution time and a market's listing times do not set the window.
 - **Deadline**: the time the qualifying window closes.
 - **Period**: the span of time a value refers to: May 2026, the 2026 fiscal year.
 - **Release**: one publication of a figure for a period. The **first release** is the
@@ -92,6 +91,8 @@ Each term has one meaning throughout.
   The source's rules, fine print and official clarifications, as published at the current
   time, are part of its resolution criteria. Where the source has resolved or annulled the
   question, that stands over any other reading.
+- **Q5. Opening at `as_of`.** Where the resolution criteria state no opening, the qualifying window opens at the
+  question's `as_of`.
 
 # Output types
 

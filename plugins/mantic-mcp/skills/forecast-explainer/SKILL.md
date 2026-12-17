@@ -19,7 +19,9 @@ Don't pick one silently.
 ## 2. Get the current forecast
 
 Call `view_question`. It gives the question, the latest published forecast
-and Mantic's reasoning. Note
+and Mantic's reasoning. Its widget is drawn on every call, so where this chat
+already shows the question, call `get_forecast` for it instead, unless the
+user asks to see it again or a newer forecast has been made since. Note
 the forecast's `statement`, when it was made, the exact wording of the
 question and its `clarifications` (the resolution criteria), including any
 threshold or deadline they state. The rest of the explanation depends on
@@ -55,8 +57,8 @@ Say "by" and the horizon date, not "eventually".
 
 The reasoning in `view_question`'s text is Mantic's written report:
 historical context, headwinds, tailwinds, key figures, uncertainties and a
-conclusion. Call `get_forecast` only for an earlier forecast (`run_id`) or a
-past day (`as_of`).
+conclusion. Otherwise call `get_forecast` only for an earlier forecast
+(`run_id`) or a past day (`as_of`).
 
 Summarise the reasoning. Don't paste it. Pull out:
 
@@ -76,8 +78,9 @@ so rather than filling the gap yourself.
 Don't fetch the structure for a first explanation. Call
 `get_forecast_structure` with the question ID only when the user asks to dig
 deeper (how the forecast was built, which branches it weighs, how likely each
-is, or what drives it) and `view_question`'s `structure` note says the
-forecast recorded its structure. For each sample it gives a `caption` walking through the tree, then
+is, or what drives it) and the `structure` note from `view_question` or
+`get_forecast`, whichever read the current forecast, says the forecast
+recorded its structure. For each sample it gives a `caption` walking through the tree, then
 `layers` of `branches` with each one's `chance`, where it lands and why it is
 in the forecast, and the `inputs` that drive the spread. Read the `caption`
 first. Answer with the two or three largest branches, their chances and where
@@ -99,6 +102,8 @@ branch chances or drivers as Mantic's.
 ## 4. Show how it has moved
 
 Call `get_forecast_history` for the question with `show_forecasts: true`.
+Skip it only when history already in this chat has the current forecast as its
+newest and also the one before it (or shows it is the first forecast).
 Retrieving these values uses the user's Mantic credits; without the flag, an
 organisation that hides forecasts by default gets nothing back. It lists the
 newest forecasts (10 unless you raise `limit`, at most 25), each with its
@@ -169,8 +174,8 @@ question to the timing explanation.
 
 ## 5. Show what would change it
 
-When `view_question` has a `scenarios` note saying the question has
-scenarios, call `get_forecast_scenarios`, and `view_scenarios` to draw them. Each scenario is
+When the current forecast's read (`view_question` or `get_forecast`) has a
+`scenarios` note saying the question has scenarios, call `get_forecast_scenarios`, and `view_scenarios` to draw them. Each scenario is
 a related event, its chance, and where Mantic's forecast lands if that event
 happens and if it doesn't, with Mantic's `why` for each side. Report the one
 or two scenarios that move the forecast most, saying which figure moves:

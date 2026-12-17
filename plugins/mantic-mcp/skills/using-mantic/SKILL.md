@@ -375,15 +375,15 @@ question as if it were theirs.
 | Find questions on a topic | `search`, which also finds dashboards on it |
 | The current forecast for one question, with a chart | `view_question` |
 | Many forecasts drawn at once, such as a whole dashboard or a batch just created | `view_questions` with their `question_ids` or a `dashboard_id` |
-| Why Mantic forecasts what it does | `view_question`, which includes Mantic's reasoning |
+| Why Mantic forecasts what it does | `view_question`, which includes Mantic's reasoning, or `get_forecast` when the chat already shows the question |
 | The evidence, sources or market prices behind a forecast | `get_forecast_evidence` |
 | What news has landed on a forecast lately, and whether it moved it | `get_forecast_signals` |
 | What an earlier forecast said, or the forecast on a past day | `get_forecast` with a forecast ID as `run_id`, or a day as `as_of` |
-| Why the latest forecast changed | `view_question`, whose `changes_from_previous` explains it when one is stored, or `explain_forecast_change` |
-| How a forecast was built: its branches, their likelihoods and drivers | `get_forecast_structure`, only when the user asks to dig into it and `view_question`'s `structure` note says the forecast recorded its structure |
+| Why the latest forecast changed | `view_question`, whose `changes_from_previous` explains it when one is stored (`get_forecast` when the chat already shows the question), or `explain_forecast_change` |
+| How a forecast was built: its branches, their likelihoods and drivers | `get_forecast_structure`, only when the user asks to dig into it and the `structure` note from `view_question` or `get_forecast` says the forecast recorded its structure |
 | How a forecast has moved over time | `get_forecast_history`, or `get_question_forecasts` to page through every forecast |
 | Which of several forecasts moved, and how, since a date | `compare_forecast_changes` |
-| What would change the forecast | `get_forecast_scenarios` for each side's figures and Mantic's account, and `view_scenarios` for the chart, only when `view_question` has a `scenarios` note saying the question has scenarios |
+| What would change the forecast | `get_forecast_scenarios` for each side's figures and Mantic's account, and `view_scenarios` for the chart, only when `view_question` or `get_forecast` has a `scenarios` note saying the question has scenarios |
 | The probability above or below a threshold, or by a date | `inspect_forecast`; for a scenario on a numerical base forecast, `get_scenario_cdfs` with numerical `ticks`. Conditional by-date probabilities are unavailable through these tools; do not try that endpoint for a date forecast or substitute an ordinary date CDF. |
 | What is on one of their dashboards | `list_dashboards` or `search` with `entity` "dashboards", then `view_dashboard`, which costs no credits; `search_dashboard_questions` with `show_forecasts: true` only when the user asks for fuller figures |
 | Add, remove or rename on a dashboard | `add_to_dashboard`, `remove_from_dashboard`, `rename_dashboard`, after the user's yes |
@@ -416,7 +416,11 @@ values, so pass `true` whenever you call them. `search_questions`, the earlier n
 questions that matter rather than every search result: `search` shows the user
 nothing itself, so show only the results that answer their ask, with
 `view_question` for one or `view_questions` for several. Don't call
-`get_forecast` for a forecast `view_question` has just shown.
+`get_forecast` for a forecast `view_question` has just shown. Each call draws
+its widget again, so show a question once per chat: for follow-ups about a
+question already shown, including why it forecasts what it does, read it with
+`get_forecast`, which draws nothing. Draw it again when the user asks to see it,
+or when a newer forecast has been made since it was shown.
 
 ## When a forecast is redacted
 
